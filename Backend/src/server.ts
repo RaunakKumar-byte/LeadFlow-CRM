@@ -1,3 +1,4 @@
+import cors from "cors";
 import "dotenv/config";
 import express from "express";
 import prisma from "./config/db.js";
@@ -9,6 +10,11 @@ import customerRoutes from "./routes/customerRoutes.js";
 import leadRoutes from "./routes/leadRoutes.js";
 const app = express();
 
+app.use(cors({
+  origin: "http://localhost:5173"
+}));
+
+app.use(express.json());
 app.use(express.json());
 app.use("/api/customers", customerRoutes);
 app.use("/api/leads", leadRoutes);
